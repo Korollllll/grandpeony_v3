@@ -1,0 +1,386 @@
+/* Стили, уникальные для index.html (главная страница) */
+
+
+
+/* -----------------------------РАЗДЕЛ "О НАС"----------------------------*/
+
+.about-section {
+  /* Контейнер для раздела "О нас" */
+  margin: 20px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 8px;
+  background-color: var(--color-bg-card);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.about-text {
+  /* Контейнер для текста в разделе "О нас" */
+  flex: 1;
+}
+
+
+
+.about-title {
+  /* Заголовок "О нас" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 45px;
+  margin: 10px 10px 40px 0;
+  padding: 0px 30px;
+}
+
+
+
+.about-description {
+  /* Описание в разделе "О нас" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0;
+  line-height: 1.5;
+  padding: 0px 30px;
+}
+
+
+
+.about-image {
+  /* Изображение в разделе "О нас" */
+  flex: 1;
+  height: 400px;
+  border-radius: var(--radius-sm);
+  z-index: 2;
+  object-fit: contain;
+
+}
+
+
+
+.icon-wrapper {
+  /* Контейнер для иконок в разделе категорий */
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 2px;
+  margin-top: 2px;
+}
+
+
+
+.icon-wrapper svg,
+.icon-wrapper img {
+  /* Стили для иконок в разделе категорий */
+  width: 30px;
+  height: 40px;
+  fill: var(--color-primary);
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА---------------------*/
+
+@media (max-width: 768px) {
+  .about-section {
+    margin: 10px auto;
+    flex-direction: column;
+    width: 95%;
+    padding: 10px 5px;
+    gap: 0px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card-soft);
+    align-items: stretch;
+    border: var(--border-main);
+    box-shadow: var(--shadow-card);
+  }
+
+  .about-title {
+    margin: 0 0 0 0;
+    padding: 0 5px;
+    font-size: clamp(24px, 7vw, 32px);
+    text-align: center;
+  }
+
+  .about-image {
+    width: 100%;
+    max-width: 380px;
+    max-height: clamp(220px, 60vw, 320px);
+    margin: 0 auto 0 auto;
+    border-radius: var(--radius-md);
+    object-fit: contain;
+    box-shadow: none;
+    display: block;
+  }
+  
+  .about-description {
+    padding: 0 10px;
+    font-size: clamp(16px, 4vw, 20px);
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  .icon-wrapper svg,
+  .icon-wrapper img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+
+.work-section {
+  /* Контейнер для раздела "Трав'янисті" */
+  margin: 20px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px;
+  background-color: var(--color-bg-card);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+/* -----------------------------РАЗДЕЛ "Трав'янисті"----------------------------*/
+
+.work-image {
+  /* Изображение в разделе "Трав'янисті" */
+  flex: 1;
+  height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  z-index: 2;
+}
+
+
+
+.work-text {
+  /* Контейнер для текста в разделе "Трав'янисті" */
+  flex: 1;
+}
+
+
+
+.work-title {
+  /* Заголовок "Трав'янисті" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 70px;
+  margin: 10px 0px 20px 0;
+}
+
+
+
+.work-description {
+  /* Подзаголовок в разделе "Трав'янисті" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0 0 20px 0;
+}
+
+
+
+.work-button {
+  /* Стили для кнопки "Перейти →" в разделе "Трав'янисті" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА---------------------*/
+
+@media (max-width: 768px) {
+  .work-section {
+    margin: 10px auto;
+    flex-direction: column;
+    width: 95%;
+    padding: 5px 5px;
+    gap: 0px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card-soft);
+    align-items: stretch;
+    border: var(--border-main);
+    box-shadow: var(--shadow-card);
+  }
+
+  .work-title {
+    margin: 0 0 0 0;
+    padding: 0 5px;
+    font-size: clamp(24px, 7vw, 32px);
+    text-align: center;
+  }
+
+  .work-image {
+    width: 100%;
+    max-width: 300px;
+    max-height: clamp(180px, 45vw, 240px);
+    margin: 0 auto 0 auto;
+    border-radius: var(--radius-md);
+    object-fit: contain; 
+    box-shadow: none;
+    display: block;
+  }
+
+  .work-description {
+    padding: 0 10px;
+    font-size: clamp(16px, 4vw, 20px);
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.5;
+    margin-bottom: 5px; 
+  }
+
+  .work-button {
+    font-size: clamp(20px, 6vw, 28px);
+    display: block;
+    margin: 5px auto 0 auto; 
+    text-align: center;
+  }
+}
+
+
+
+/* -----------------------------РАЗДЕЛ "Деревовидні"----------------------------*/
+
+.new-work-section {
+  /* Контейнер для раздела "Деревовидні" */
+  margin: 20px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px;
+  background-color: var(--color-bg-card);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.new-work-image {
+  /* Изображение в разделе "Деревовидні" */
+  flex: 1;
+  height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  z-index: 2;
+}
+
+
+
+.new-work-text {
+  /* Контейнер для текста в разделе "Деревовидні" */
+  flex: 1;
+}
+
+
+
+.new-work-title {
+  /* Заголовок "Деревовидні" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 70px;
+  margin: 10px 0px 20px 15px;
+}
+
+
+
+.new-work-subtitle {
+  /* Подзаголовок в разделе "Деревовидні" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0 0 20px 15px;
+  font-weight: normal;
+}
+
+
+
+.new-work-button {
+  /* Стили для кнопки "Перейти →" в разделе "Деревовидні" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 0 0 15px;
+  text-decoration: underline;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+
+@media (max-width: 768px) {
+  .new-work-section {
+    margin: 10px auto;
+    flex-direction: column;
+    width: 95%;
+    padding: 5px 5px;
+    gap: 0px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card-soft);
+    align-items: stretch;
+    border: var(--border-main);
+    box-shadow: var(--shadow-card);
+  }
+
+  .new-work-title {
+    margin: 0 0 0 0;
+    padding: 0 5px;
+    font-size: clamp(24px, 7vw, 32px);
+    text-align: center;
+  }
+
+  .new-work-image {
+    width: 100%;
+    max-width: 300px;
+    max-height: clamp(180px, 45vw, 240px);
+    margin: 0 auto 0 auto;
+    border-radius: var(--radius-md);
+    object-fit: contain; 
+    box-shadow: none;
+    display: block;
+  }
+
+  .new-work-subtitle {
+    padding: 0 10px;
+    font-size: clamp(16px, 4vw, 20px);
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+
+  .new-work-button {
+    font-size: clamp(20px, 6vw, 28px);
+    display: block;
+    margin: 5px auto 0 auto;
+    text-align: center;
+    padding: 0;
+  }
+}

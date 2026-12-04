@@ -1,0 +1,76 @@
+/* =========================================================
+   MAIN.CSS — единственная точка подключения стилей.
+   В каждом HTML-файле нужен только один тег:
+
+   <link rel="stylesheet" href="css/main.css">
+
+   Дальше всё разложено по смыслу:
+   base/       — переменные, шрифты, сброс
+   layout/     — шапка, навигация, подвал
+   components/ — переиспользуемые блоки (карточки товара,
+                 плашки-полоски, тизеры, хлебные крошки, пагинация)
+   pages/      — то, что уникально только для одной страницы
+   ========================================================= */
+
+/* --- base --- */
+@import url("base/variables.css");
+@import url("base/reset.css");
+
+/* --- layout --- */
+@import url("layout/header.css");
+@import url("layout/nav.css");
+@import url("layout/footer.css");
+
+/* --- components --- */
+@import url("components/info-bar.css");
+@import url("components/section-teaser.css");
+@import url("components/breadcrumbs.css");
+@import url("components/products.css");
+@import url("components/product-detail.css");
+@import url("components/pagination.css");
+@import url("components/search-dropdown.css");
+@import url("components/cart-modal.css");
+
+/* --- pages --- */
+@import url("pages/home.css");
+@import url("pages/about.css");
+@import url("pages/youtube.css");
+@import url("pages/payment-delivery.css");
+@import url("responsive/tablet.css");
+
+/* Плавное появление основных блоков страницы сверху вниз. */
+.page-enter {
+   opacity: 0;
+   transform: translateY(-18px);
+}
+
+body.page-ready .page-enter {
+   opacity: 1;
+   transform: translateY(0);
+   transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+body.page-ready .page-enter:nth-child(2) {
+   transition-delay: 0.08s;
+}
+
+body.page-ready .page-enter:nth-child(3) {
+   transition-delay: 0.16s;
+}
+
+body.page-ready .page-enter:nth-child(4) {
+   transition-delay: 0.24s;
+}
+
+body.page-ready .page-enter:nth-child(5) {
+   transition-delay: 0.32s;
+}
+
+/* Состояния нумпада должны иметь приоритет над анимацией загрузки. */
+.number-panel-section:not(.number-panel-section--visible) {
+   transform: translateY(150%);
+}
+
+.number-panel-section.number-panel-section--visible {
+   transform: translateY(0);
+}

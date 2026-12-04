@@ -1,0 +1,749 @@
+/* Search and filter panel: independently scrollable filter/results columns. */
+
+.search-dropdown {
+  display: flex;
+  position: fixed;
+  top: clamp(100px, 22vh, 175px);
+  bottom: 12px;
+  left: 50%;
+  width: 95%;
+  max-width: var(--container-max);
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1100;
+  overflow: visible;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.search-dropdown--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+
+html::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: max(
+    var(--search-dropdown-backdrop-height, 100vh),
+    var(--call-modal-backdrop-height, 100vh),
+    var(--flower-modal-backdrop-height, 100vh)
+  );
+  min-height: 100vh;
+  min-height: 100lvh;
+  z-index: 999;
+  background: var(--color-overlay);
+  -webkit-backdrop-filter: var(--overlay-backdrop-filter);
+  backdrop-filter: var(--overlay-backdrop-filter);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+html.search-dropdown-active::before,
+html.flower-modal-active::before {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+html.flower-modal-active::before {
+  z-index: 1050;
+}
+
+.search-dropdown-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+  overflow: hidden;
+  background-color: var(--color-bg-card);
+  border: var(--border-main);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(-18px);
+  transition: opacity 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.search-dropdown--open .search-dropdown-body {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.08s;
+}
+
+.search-dropdown:not(.search-dropdown--open) .search-dropdown-body,
+.search-dropdown:not(.search-dropdown--open) .search-dropdown-show-btn {
+  transition-delay: 0s;
+}
+
+
+/* --- левая колонка: фасеты по категориях --- */
+
+.search-dropdown-facets {
+  flex: 0 0 35%;
+  max-width: 430px;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px dashed var(--color-primary);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.search-dropdown-facets::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 1px;
+  bottom: 0;
+  width: 10px;
+  background: linear-gradient(to left, var(--color-shadow-soft), transparent);
+  pointer-events: none;
+}
+
+.search-dropdown-facets-scroll-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+.search-dropdown-facets-scroll-content::-webkit-scrollbar,
+.search-dropdown-results::-webkit-scrollbar {
+  width: 8px;
+}
+
+.search-dropdown-facets-scroll-content::-webkit-scrollbar-track,
+.search-dropdown-results::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 8px;
+}
+
+.search-dropdown-facets-scroll-content::-webkit-scrollbar-thumb,
+.search-dropdown-results::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+.search-dropdown-facets-scrollbar {
+  display: none;
+}
+
+
+.search-dropdown-facets-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.search-dropdown-facets-title > span,
+.search-price-filter-heading > span,
+.search-characteristic-filter-title {
+  font-family: var(--font-cambria);
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--color-accent);
+}
+
+.search-dropdown-facets-title > span::before,
+.search-price-filter-heading > span::before,
+.search-characteristic-filter-title::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.3em;
+  background: url("../../icons/nav/filter-outline.svg") center / contain no-repeat;
+  vertical-align: -0.12em;
+}
+
+.search-dropdown-facets-title > span::after,
+.search-price-filter-heading > span::after,
+.search-characteristic-filter-title::after {
+  content: ":";
+}
+
+.search-filters-reset {
+  padding: 4px 8px;
+  border: 1px solid var(--color-btn-added-border);
+  border-radius: var(--radius-xs);
+  background: var(--color-btn-added);
+  color: var(--color-white);
+  font-family: var(--font-cambria);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.search-filters-reset:hover {
+  background-color: var(--color-btn-added-hover);
+  border-color: var(--color-btn-added-border);
+}
+
+.search-dropdown-facets-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.search-price-filter {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--color-primary);
+}
+
+.search-price-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.search-price-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-primary);
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.search-dropdown-price-filter .search-price-input,
+.search-price-input[type="number"] {
+  width: 76px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  border: 0;
+  outline: none;
+  border-radius: 999px;
+  background: var(--color-white) !important;
+  color: var(--color-accent) !important;
+  font-family: var(--font-cambria);
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center !important;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  -webkit-appearance: none;
+}
+
+.search-dropdown-price-filter .search-price-input::-webkit-inner-spin-button,
+.search-dropdown-price-filter .search-price-input::-webkit-outer-spin-button,
+.search-price-input[type="number"]::-webkit-inner-spin-button,
+.search-price-input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.search-price-range {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.search-dropdown-facet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.search-dropdown-facet:hover {
+  background-color: var(--color-hover-beige);
+  color: var(--color-primary);
+}
+
+.search-dropdown-facet.active {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  outline: 1px solid var(--color-primary-border);
+  outline-offset: -1px;
+}
+
+.search-dropdown-facet-count {
+  flex-shrink: 0;
+  min-width: 20px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.search-characteristic-filter {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--color-primary);
+}
+
+.search-characteristic-filter-title {
+  margin-bottom: 4px;
+}
+
+.search-characteristic-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.search-characteristic-option {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-cambria);
+  font-size: 12px;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.search-characteristic-option:hover {
+  background-color: var(--color-hover-beige);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.search-characteristic-option.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary-border);
+  color: var(--color-white);
+}
+
+.search-characteristic-option span {
+  opacity: 0.75;
+  font-size: 11px;
+}
+
+
+
+/* --- правая колонка: превью товаров --- */
+
+.search-dropdown-results {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+@media (min-width: 769px) {
+  .search-dropdown {
+    bottom: 10px;
+  }
+
+  .search-dropdown-results {
+    overflow: hidden;
+    scrollbar-width: none;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .search-dropdown-show-btn {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .search-dropdown-results::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.search-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.search-dropdown-item[hidden] {
+  display: none;
+}
+
+.search-dropdown-item:hover {
+  background-color: var(--color-hover-beige);
+}
+
+.search-dropdown-item-img {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  border: var(--border-main);
+}
+
+.search-dropdown-item-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.search-dropdown-item-name {
+  font-family: var(--font-cambria);
+  color: var(--color-dark);
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-dropdown-item-price {
+  font-family: var(--font-inter);
+  color: var(--color-price-tag);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.search-dropdown-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--font-body);
+  color: var(--color-dark);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.search-dropdown-item-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.search-dropdown-item-status .product-status-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.search-dropdown-item-status-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-dropdown-item-code {
+  flex: 0 0 auto;
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.search-dropdown-empty {
+  grid-column: 1 / -1;
+  margin: 20px 0;
+  text-align: center;
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 15px;
+}
+
+
+
+/* --- кнопка "Показати результати (N)" — на всю ширину снизу --- */
+
+.search-dropdown-show-btn {
+  display: flex;
+  width: 100%;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border: var(--border-main);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-section);
+  color: var(--color-accent);
+  font-family: var(--font-cambria);
+  font-size: 20px;
+  font-weight: normal;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-18px);
+  transition: opacity 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    background-color 0.2s;
+}
+
+.search-dropdown--open .search-dropdown-show-btn {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.18s, 0.18s, 0s;
+}
+
+.search-dropdown-show-btn:hover:not(:disabled) {
+  background-color: var(--color-bg-section);
+}
+
+.search-dropdown-show-btn:disabled {
+  border-color: var(--color-primary);
+  background-color: var(--color-hover-beige);
+  color: var(--color-primary);
+  box-shadow: none;
+  opacity: 0.65;
+  cursor: default;
+}
+
+.search-dropdown-show-btn-arrow {
+  width: 40px;
+  height: 16px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .search-dropdown {
+    top: 92px;
+    bottom: 10px;
+    width: 95%;
+    max-width: none;
+    gap: 8px;
+    transform: translate(-50%, -8px);
+  }
+
+  .search-dropdown.search-dropdown--open {
+    transform: translate(-50%, 0);
+  }
+
+  .search-dropdown-body {
+    flex-direction: column;
+    border-radius: var(--radius-md);
+  }
+
+  .search-dropdown-facets {
+    flex: 0 1 55%;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    border-right: none;
+    border-bottom: 1px dashed var(--color-primary);
+  }
+
+  .search-dropdown-facets::after {
+    top: auto;
+    right: 0;
+    bottom: 1px;
+    left: 0;
+    width: auto;
+    height: 10px;
+    background: linear-gradient(to top, var(--color-shadow-soft), transparent);
+  }
+
+  .search-dropdown-facets-scroll-content {
+    padding: 8px 34px 8px 14px;
+    scrollbar-width: none;
+  }
+
+  .search-dropdown-facets-scroll-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .search-dropdown-facets-scrollbar:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    top: 3px;
+    right: -5px;
+    bottom: 3px;
+    display: flex;
+    width: 24px;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .search-dropdown-facets-scroll-up,
+  .search-dropdown-facets-scroll-down {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .search-dropdown-facets-scroll-up::before,
+  .search-dropdown-facets-scroll-down::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-right: 5px solid transparent;
+    border-left: 5px solid transparent;
+  }
+
+  .search-dropdown-facets-scroll-up::before {
+    border-bottom: 6px solid var(--color-primary);
+  }
+
+  .search-dropdown-facets-scroll-down::before {
+    border-top: 6px solid var(--color-primary);
+  }
+
+  .search-dropdown-facets-scroll-up:disabled,
+  .search-dropdown-facets-scroll-down:disabled {
+    opacity: 0.4;
+  }
+
+  .search-dropdown-facets-scroll-track {
+    position: relative;
+    flex: 1 1 auto;
+    width: 5px;
+    min-height: 20px;
+    border-radius: 999px;
+    background: var(--color-hover-beige);
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .search-dropdown-facets-scroll-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    min-height: 24px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .search-dropdown-facets-scroll-thumb:active {
+    cursor: grabbing;
+  }
+
+  .search-dropdown-facets::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .search-dropdown-facets-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .search-dropdown-facets-title > span,
+  .search-price-filter-heading > span,
+  .search-characteristic-filter-title {
+    font-size: 17px;
+  }
+
+  .search-price-filter {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .search-characteristic-filter {
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+
+  .search-characteristic-options {
+    gap: 3px;
+  }
+
+  .search-dropdown-results {
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 8px 12px;
+  }
+
+  .search-dropdown-show-btn {
+    padding: 10px 12px;
+    font-size: 17px;
+  }
+
+  .search-dropdown-item-img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .search-dropdown-item-name {
+    font-size: 14px;
+  }
+
+  .search-dropdown-item-price {
+    font-size: clamp(12px, 3.2vw, 14px);
+  }
+
+  .search-dropdown-item-meta {
+    gap: 6px;
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-dropdown-body,
+  .search-dropdown-show-btn {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

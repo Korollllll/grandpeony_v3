@@ -1,0 +1,128 @@
+/* =========================================================
+   VARIABLES.CSS — переменные и шрифты сайта.
+   Подключается автоматически через css/main.css — этот файл
+   отдельно в HTML подключать не нужно.
+   ========================================================= */
+
+:root {
+  /* ---------- Цвета: основные ---------- */
+  --color-primary: #897449;        /* золотисто-коричневый — рамки, акцентный текст */
+  --color-primary-border: #66532f;
+  --color-accent: #5F2020;         /* тёмно-бордовый — заголовки, цены */
+  --color-dark: #212112;           /* почти чёрный — тени, текст на модалках */
+  --color-white: #fff;
+
+  /* ---------- Цвета: фоны блоков ---------- */
+  --color-bg-card: #F6F4EC;        /* светлый фон карточек/секций */
+  --color-bg-section: #F2E8BE;     /* бежевый фон секций-панелей */
+  --color-body-bg: #b7cca7;        /* фон body */
+  --color-header-bg: #c8d2a6;      /* фон шапки сайта */
+  --color-hover-beige: #e0d8c4;    /* фон кнопок-страниц при наведении */
+  --color-gray-light: #eee;
+
+  /* ---------- Цвета: разное ---------- */
+  --color-social: #977676;         /* ссылки в блоке соцсетей */
+  --color-search-text: #0B6128;    /* текст в поисковой строке */
+  --color-logo: #0d7730;           /* цвет логотипа */
+  --color-header-shadow: #676e3b;  /* тень шапки */
+
+  /* ---------- Полупрозрачные цвета (тени/подложки) ---------- */
+  --color-shadow-max: #2f2f17;
+  --color-shadow: #4444238e;       /* базовый цвет теней у карточек */
+  --color-shadow-soft: #89744922;  /* лёгкая тень (мобильные карточки) */
+  --color-white-90: rgba(255, 255, 255, 0.9);
+  --color-overlay: rgba(0, 0, 0, 0.65); /* общий фон модальных окон */
+  --color-cart-call-overlay: rgba(0, 0, 0, 0.75);
+  --overlay-backdrop-filter: blur(1px); /* лёгкий эффект стекла */
+
+  /* ---------- Готовые тени (пресеты) ---------- */
+  --shadow-card: 0 5px 8px 0 var(--color-shadow);
+  --shadow-card-soft: 0 2px 8px var(--color-shadow-soft);
+  --shadow-card-sm: 0 3px 6px 0 var(--color-shadow);
+  --shadow-card-xs: 0 2px 4px 0 var(--color-shadow);
+  --shadow-card-photo: 0 0 5px 0 var(--color-shadow-max);
+  --shadow-header: 0px 5px 30px var(--color-header-shadow);
+
+  /* ---------- Рамки ---------- */
+  --border-main: 1px solid var(--color-primary);
+
+  /* ---------- Радиусы скругления ---------- */
+  --radius-xl: 50px;   /* десктопные карточки-секции */
+  --radius-lg: 30px;
+  --radius-ls: 35px;
+  --radius-s: 25px; /* круглые кнопки шапки */  
+  --radius-ss: 20px;
+  --radius-md: 15px;   /* мобильные карточки-секции */
+  --radius-sm: 10px;
+  --radius-pill: 40px; /* круглые кнопки шапки */
+  --radius-btn: 12px;
+  --radius-xs: 8px;
+  --radius-tiny: 2px;
+
+  /* ---------- Шрифты ---------- */
+  --font-cambria: "Cambria Math";
+  --font-corsiva: "Monotype Corsiva";
+  --font-algerian: "Algerian", "Cambria Math", serif;
+  --font-inter: "Inter", sans-serif;
+  --font-body: Arial, sans-serif;
+
+  /* ---------- Layout ---------- */
+  --container-max: 1000px;   /* максимальная ширина секций */
+  --breakpoint-mobile: 768px; /* справочно: используется в @media вручную,
+                                  т.к. в media-запросах переменные не работают */
+
+  /* ---------- Карточка товара (новый дизайн) ---------- */
+  --color-price-tag: #C19191;    /* цена в карточке товара */
+  --color-btn-green: #6FE738; 
+  --color-btn-green-border: #0EBA11;   /* кнопка "Дoдати до" */
+  --color-btn-green-hover: #5ecb2c;
+  --color-btn-added: #FF973D;
+  --color-btn-added-border: #C26A47;      /* кнопка после клика — "У кошику" */
+  --color-btn-added-hover: #f2872a;
+
+  /* ---------- Статуси наявності товару (індикатор-точка в картці) ---------- */
+  --color-status-green: #2ECC40;   /* Є в наявності */
+  --color-status-yellow: #FFC107;  /* Закінчується */
+  --color-status-red: #FF3B30;     /* Немає в наявності / На розмноженні */
+}
+
+/* -----------------------------ШРИФТЫ----------------------------*/
+
+@font-face {
+  font-family: "Algerian";
+  src: url("../../fonts/algerian.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  /* Подключение шрифта Monotype Corsiva */
+  font-family: "Monotype Corsiva";
+  src: url("../../fonts/Monotype-Corsiva-Regular-Italic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../../fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../../fonts/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Cambria Math";
+  src: url("../../fonts/cambria-math.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+.my-text {
+  /* Пример использования шрифта Monotype Corsiva */
+  font-family: var(--font-corsiva), cursive;
+}

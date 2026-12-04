@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 36.507 36.507"
+                        class="checkbox-icon">
+                        <g id="Iconly_Light-Outline_Info-Square" data-name="Iconly/Light-Outline/Info-Square"
+                            transform="translate(0 0)">
+                            <g id="Info-Square" transform="translate(0 0)">
+                                <path id="Combined-Shape"
+                                    d="M26.165,0c6.186,0,10.342,4.341,10.342,10.8V25.708c0,6.458-4.156,10.8-10.346,10.8H10.339C4.155,36.507,0,32.166,0,25.708V10.8C0,4.341,4.155,0,10.339,0Zm0,2.738H10.339c-4.616,0-7.6,3.163-7.6,8.061V25.708c0,4.9,2.984,8.061,7.6,8.061H26.161c4.622,0,7.608-3.163,7.608-8.061V10.8C33.769,5.9,30.783,2.738,26.165,2.738ZM18.243,16.884a1.37,1.37,0,0,1,1.369,1.369v7.3a1.369,1.369,0,1,1-2.738,0v-7.3A1.37,1.37,0,0,1,18.243,16.884ZM18.252,9.5a1.825,1.825,0,1,1-.018,0Z"
+                                    transform="translate(0)" fill="#897449" fill-rule="evenodd" />
+                            </g>
+                        </g>
+                    </svg>

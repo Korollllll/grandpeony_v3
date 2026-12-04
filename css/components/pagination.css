@@ -1,0 +1,221 @@
+/* Панель постраничной навигации каталога + "показать ещё" (сейчас не используется в HTML) */
+
+
+
+.number-panel-section {
+  position: sticky;
+  left: 0;
+  right: 0;
+  bottom: 15px;
+  margin: 0 auto;
+  width: calc(100% - 20px);
+  max-width: var(--container-max);
+  padding: 7px 20px;
+  background-color: var(--color-bg-section);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+  z-index: 900;
+  transform: translateY(150%);
+  transition: transform 0.3s ease;
+}
+
+.number-panel-section--visible {
+  transform: translateY(0);
+}
+
+
+
+.number-panel-section svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Иконка "вперёд" — тот же файл, что у "назад", просто развёрнутый на 180°
+   средствами CSS (математика внутри самого SVG для 180° уводила фигуру
+   за пределы viewBox — поворот через CSS всегда крутит уже готовую
+   картинку вокруг её собственного центра, так что это надёжнее) */
+.number-panel-next svg {
+  transform: rotate(180deg);
+}
+
+
+
+.number-panel-text {
+  line-height: 1;
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 22px;
+  transform: translateY(1px)
+}
+
+
+
+.number-panel-page-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  background-color: var(--color-bg-card);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card-sm);
+}
+
+
+
+.number-panel-ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 24px;
+  user-select: none;
+}
+
+
+
+.number-panel-page-button:hover {
+  background-color: var(--color-hover-beige);
+}
+
+.number-panel-page-button.active {
+  background-color: var(--color-primary);
+  cursor: default;
+}
+
+.number-panel-page-button.active .number-panel-text {
+  color: var(--color-white);
+}
+
+.number-panel-page-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+
+
+/* ----------- Адаптация под мобильные устройства ----------- */
+@media (max-width: 768px) {
+  .number-panel-section {
+    margin: 10px auto;
+    padding: 6px 8px;
+    gap: 2px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  .number-panel-section svg {
+    width: 16px;
+    height: 16px;
+  }
+  .number-panel-text {
+    font-size: 16px;
+  }
+  .number-panel-page-button {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-xs);
+    padding: 0;
+    box-shadow: var(--shadow-card-xs);
+  }
+
+  .number-panel-ellipsis {
+    width: 16px;
+    font-size: 16px;
+  }
+}
+
+
+
+#show-more-container {
+  margin: 0 auto 15px auto;
+  width: 100%;
+  max-width: 250px;
+}
+
+#show-more-button {
+  width: 100%;
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border: var(--border-main);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#show-more-button:hover {
+  background-color: var(--color-hover-beige);
+}
+
+#show-more-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+
+
+#category-icon-show-more,
+#arrow-icon-show-more {
+  width: 24px;
+  height: 24px;
+}
+
+
+
+#show-more-label {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+}
+
+
+
+#arrow-icon-show-more {
+  display: block;
+  object-fit: contain;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #show-more-container {
+    margin: 0 auto 10px auto;
+    max-width: 200px;
+  }
+  #show-more-button {
+    padding: 6px 8px;
+    gap: 2px;
+    border-radius: var(--radius-lg);
+  }
+  #category-icon-show-more,
+  #arrow-icon-show-more {
+    width: 20px;
+    height: 20px;
+  }
+  #show-more-label {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,70 @@
+/* Блок соцсетей внизу страницы */
+
+
+
+/* -----------------------------ССЫЛКИ "Ми в соц мережах"----------------------------*/
+
+.social-container {
+  /* Контейнер для социальных ссылок внизу страницы */
+  margin: 5px auto;
+  width: 95%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-card);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+.social-link {
+  /* Стили для ссылок на социальные сети */
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  font-family: var(--font-cambria);
+  color: var(--color-social);
+  font-size: 25px;
+}
+
+.social-icon {
+  /* Стили для иконок социальных сетей */
+  fill: var(--color-social);
+  width: 30px;
+  height: 30px;
+}
+
+.footer-container {
+  font-family: var(--font-cambria); /* Шрифт (можно заменить на свой) */
+  font-size: 14px;
+  display: flex;
+  justify-content: center;   /* Выравнивание по центру горизонтали */
+  align-items: center;       /* Выравнивание по центру вертикали */
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+
+@media (max-width: 768px) {
+  .social-link {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+  .social-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .footer-container{
+    font-size: 12px;
+  }
+}

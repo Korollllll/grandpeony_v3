@@ -1,0 +1,337 @@
+/* Сетка каталога товаров (.product-section) и карточка товара (.product-card).
+   CSS Grid: 3 карточки в ряд на десктопе, 2 — на мобильных (см. медиа-запрос ниже).
+   Ряд заполняется всегда ровно нужным числом колонок — карточки больше не
+   вылезают за пределы контейнера и не «сплющиваются», как было на flex. */
+
+.product-section {
+  margin: 20px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  background: none;
+  padding: 0;
+}
+
+/* ---------- Карточка товара: ДВА отдельных блока со своим фоном/тенью/радиусом,
+   между ними — просто вертикальный отступ (без общего фона и без общей тени) ---------- */
+
+.product-card {
+  width: 100%;
+  min-width: 0; /* разрешает карточке сжиматься меньше своего контента (иначе grid-колонка распирается) */
+  display: flex;
+  flex-direction: column;
+  gap: 14px; /* отступ между блоком фото+название и блоком цена+заказ */
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+/* --- Блок 1: фото + пунктир + название --- */
+
+.product-card-info {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  overflow: hidden; /* обрезает фото точно по скруглению блока */
+  border: var(--border-main);
+  transition: box-shadow 0.2s ease;
+}
+
+.product-card-order {
+  transition: box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .product-card:hover .product-card-info,
+  .product-card:hover .product-card-order {
+    box-shadow: 0 8px 16px var(--color-shadow);
+  }
+}
+
+.product-card-photo {
+  padding: 8px;
+}
+
+.product-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-photo);
+}
+
+.product-card-name {
+  margin: 0 12px;
+  padding: 4px;
+  min-height: 58px; /* ровно под 2 строки текста — карточка больше не "гуляет" по высоте */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px dashed var(--color-primary);
+  font-family: var(--font-cambria), serif;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: normal;
+  color: var(--color-dark);
+  text-align: center;
+}
+
+.product-card-name-text {
+  width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* максимум 2 строки, дальше — многоточие */
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* --- Блок 2: своя карточка — "Ціна за 1 шт / Код товару", пунктир,
+   ниже — цена и кнопка "Додати до" --- */
+
+.product-card-order {
+  background-color: var(--color-bg-section);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-card);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: var(--border-main);
+}
+
+.product-card-order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--color-primary);
+}
+
+.product-card-order-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px; /* совпадает с высотой кнопки — блок "На розмноженні" не должен ужиматься */
+}
+
+.product-card-label {
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-dark);
+  white-space: nowrap;
+}
+
+/* ---------- Статус наявності (замінює текст "Ціна за 1 шт") ---------- */
+
+.product-card-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.product-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.product-status-dot--in-stock {
+  background-color: var(--color-status-green);
+}
+
+.product-status-dot--low-stock {
+  background-color: var(--color-status-yellow);
+}
+
+.product-status-dot--out-of-stock,
+.product-status-dot--propagation {
+  background-color: var(--color-status-red);
+}
+
+/* ---------- Недоступні товари замінюють ціну й кнопку центрованим підписом ---------- */
+
+.product-card-order-bottom--status-only {
+  justify-content: center;
+}
+
+.product-card-unavailable-text {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-price-tag);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.product-card-price {
+  font-family: var(--font-inter);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-price-tag);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.product-card-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  background-color: var(--color-btn-green);
+  color: var(--color-white);
+  font-family: var(--font-inter);
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid var(--color-btn-green-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.product-card-add-btn:hover {
+  background-color: var(--color-btn-green-hover);
+}
+
+.product-card-add-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Состояние после клика — "У кошику" вместо "Додати до" */
+.product-card-add-btn.added {
+  background-color: var(--color-btn-added);
+  border: 1px solid var(--color-btn-added-border);
+  padding: 7px 13px;
+}
+
+.product-card-add-btn.added:hover {
+  background-color: var(--color-btn-added-hover);
+}
+
+.product-card-add-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.product-card-add-btn.added svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .product-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 5px auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .product-card {
+    gap: 8px;
+  }
+
+  /* На узкой карточке (~180px) радиус 40px/25px смотрелся "шароподобно" —
+     уменьшаем скругление у обоих блоков и у самого фото */
+  .product-card-info {
+    border-radius: var(--radius-s);
+  }
+
+  .product-card-photo {
+  padding: 5px;
+}
+
+  .product-card-order {
+    border-radius: var(--radius-md);
+    padding: 8px;
+    gap: 5px;
+  }
+
+  /* Картинка ВСЕГДА квадратная */
+  .product-card-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-ss);
+  }
+
+  .product-card-name {
+    margin: 0 8px;
+    padding: 2px;
+    min-height: 42px; /* под 2 строки при максимуме мобильного clamp (16px) */
+    font-size: clamp(13px, 3.6vw, 16px);
+    line-height: 1.3;
+  }
+
+  .product-card-order-top {
+    padding-bottom: 5px;
+  }
+
+  .product-card-order-bottom {
+    gap: 6px;
+    min-height: 30px;
+  }
+
+  .product-card-label {
+    font-size: 9.5px;
+  }
+
+  .product-card-price {
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+
+  .product-card-unavailable-text {
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+
+  .product-card-add-btn {
+    padding: 5px 8px;
+    gap: 4px;
+    font-size: clamp(10.5px, 2.8vw, 12.5px);
+    border-radius: var(--radius-xs);
+
+  }
+
+  .product-card-add-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .product-card-add-btn.added svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .product-card-add-btn.added {
+    padding: 4px 7px;
+  }
+}
+
+.product-grid-empty {
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 18px;
+  text-align: center;
+  width: 100%;
+  padding: 20px 0;
+}

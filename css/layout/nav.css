@@ -1,0 +1,129 @@
+/* Панель навигации (меню под шапкой) */
+
+
+
+/* -----------------------------ПАНЕЛЬ НАВИГАЦИИ----------------------------*/
+
+.nav {
+  /* Стили для панели навигации */
+  display: flex;
+  margin: 10px auto;
+  width: 95%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  min-width: 290px;
+  height: 45px;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.nav-btn {
+  /* Стили для кнопок в панели навигации */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 20px;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  transition: color 0.3s;
+}
+
+
+
+.nav-btn .nav-icon {
+  /* Стили для иконок в кнопках навигации */
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+
+
+.nav-text-with-underline {
+  /* Контейнер для текста и подчеркивания */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+
+.nav-underline {
+  /* Стили для подчеркивания */
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: var(--radius-tiny);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+
+
+.nav-btn.active .nav-underline {
+  /* Показываем подчеркивание для активной кнопки */
+  opacity: 1;
+}
+
+
+
+.nav-btn:not(.active) .nav-underline {
+  /* Скрываем подчеркивание для неактивных кнопок */
+  opacity: 0;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА---------------------*/
+@media (max-width: 768px) {
+  .nav {
+    gap: 30px;
+    padding: 6px 6px;
+    height: 36px;
+    min-width: 0;
+  }
+  .nav-btn {
+    font-size: 0;
+    min-width: 0;
+    padding: 0 6px;
+    gap: 0;
+  }
+  .nav-text-with-underline {
+    gap: 0;
+  }
+  .nav-btn .nav-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .nav-btn .nav-text {
+    display: none;
+  }
+  .nav-btn .nav-underline {
+    display: block;
+    left: -25%;
+    right: 0;
+    bottom: -3px;
+    width: 150%;
+    height: 1.5px;
+  }
+}

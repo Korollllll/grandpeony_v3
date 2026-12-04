@@ -1,0 +1,370 @@
+/* Стили, уникальные для youtube.html */
+
+
+
+.youtube-channel-section {
+  margin: 0px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 20px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: var(--border-main);  
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.youtube-channel-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+
+
+.youtube-channel-image {
+  flex: 0 0 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-xl); /* Делает фото круглым */
+  z-index: 2;
+}
+
+
+
+.youtube-channel-text {
+  flex: 1;
+  text-align: left;
+}
+
+
+
+.youtube-channel-title {
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 60px;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+.youtube-channel-subtitle {
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 5px 0 0 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+
+
+.youtube-channel-description-wrapper {
+  width: 100%;
+  text-align: center;
+}
+
+
+
+.youtube-channel-description {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 20px 0 0 0;
+  padding: 0 30px;
+  white-space: normal; /* Позволяет тексту переноситься */
+}
+
+
+
+.youtube-channel-description-1 {
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 30px;
+}
+
+
+
+.youtube-channel-description-3 {
+  padding-bottom: 10px;
+}
+
+.youtube-videos-list {
+  width: 100%;
+  color: var(--color-accent);
+  font-family: var(--font-cambria);
+  font-size: 18px;
+  text-align: center;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .youtube-channel-section {
+    padding: 10px 5px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  .youtube-channel-content {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+  }
+  .youtube-channel-image {
+    width: 90%;
+    border-radius: var(--radius-xl);
+    margin: 0 auto;
+    display: block;
+    object-fit: contain;
+  }
+  .youtube-channel-text {
+    text-align: center;
+    width: 100%;
+  }
+  .youtube-channel-title {
+    font-size: clamp(24px, 7vw, 32px);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .youtube-channel-subtitle {
+    font-size: clamp(18px, 5vw, 22px);
+    margin-bottom: 6px;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .youtube-channel-description-wrapper {
+    width: 100%;
+    text-align: center;
+  }
+  .youtube-channel-description {
+    font-size: clamp(14px, 3vw, 16px);
+    padding: 0 10px;
+    margin-top: 8px;
+    text-align: center;
+    line-height: 1.4;
+  }
+  
+  .youtube-channel-description-1 {
+    font-family: var(--font-corsiva);
+    font-size: clamp(20px, 6vw, 24px);
+    margin-bottom: 6px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .about-us-button-icon {
+    width: 20px;
+    height: 15px;
+    margin: 0 0 -2px 2px;
+  }
+}
+
+
+
+.youtube-video-section {
+  margin: 15px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 20px 20px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: var(--border-main);  
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.youtube-video-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
+  margin-top: 0;
+}
+
+
+
+.youtube-video-content iframe {
+  width: 480px;
+  height: 270px;
+  border-radius: 35px;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.youtube-video-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 0px;
+}
+
+
+
+.youtube-video-title {
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 50px;
+  margin: 0 0 5px 0;
+  padding: 0;
+}
+
+
+
+.youtube-video-description {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  margin: 0 0 5px 0;
+  padding: 0;
+}
+
+.youtube-video-description p {
+  margin: 0 0 10px 0;
+}
+
+.youtube-video-description p:last-child {
+  margin-bottom: 0;
+}
+
+
+
+.youtube-video-description-1 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+
+
+.youtube-video-description-2 {
+  margin-bottom: 0;
+}
+
+
+
+.youtube-video-link-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  margin-top: 0;
+  margin-left: 30px;
+}
+
+
+
+.youtube-video-button {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  padding: 0px 0px;
+  background-color: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+
+
+.youtube-video-link {
+  gap: 0px;
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 36px;
+  padding: 0px 50px;
+  margin-top: 10px;
+  background: none;
+  border: none;
+}
+
+
+
+.youtube-video-icon {
+  padding: 10px 0px 0px 10px;
+  margin: -50px;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .youtube-video-section {
+    margin: 10px auto;
+    padding: 10px 5px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  .youtube-video-content {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+  }
+  .youtube-video-content iframe {
+    width: 97%;
+    max-width: 350px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    border-radius: var(--radius-s);
+    margin: 0 auto;
+    display: block;
+  }
+  .youtube-video-text {
+    text-align: center;
+    width: 100%;
+    padding: 0 10px;
+  }
+  .youtube-video-title {
+    font-size: clamp(24px, 7vw, 32px);
+    margin-bottom: 0;
+    text-align: center;
+  }
+  .youtube-video-description {
+    font-size: clamp(14px, 3vw, 16px);
+    margin-bottom: 4px;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .youtube-video-link-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 85%;
+  }
+  .youtube-video-link {
+    font-size: clamp(20px, 6vw, 28px);
+    padding: 0;
+    margin-top: 0;
+    text-align: center;
+    width: 100%;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+  }
+  .youtube-video-icon {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0 0 2px 5px;
+  }
+}

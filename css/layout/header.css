@@ -1,0 +1,830 @@
+/* Шапка сайта: логотип, поиск, кнопки шапки */
+
+
+
+/* -----------------------------ШАПКА САЙТА----------------------------*/
+
+.header {
+  /* Стили для шапки сайта */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 2fr) minmax(0, 1fr);
+  grid-template-areas: "logo search buttons";
+  align-items: center;
+  padding: 10px 15px;
+  background: var(--color-header-bg);
+  gap: 10px;
+  box-shadow: var(--shadow-header);
+}
+
+
+
+.logo {
+  /* Стили для логотипа */
+  grid-area: logo;
+  justify-self: start;
+  margin: 0;
+  color: var(--color-logo);
+  font-size: clamp(24px, 4vw, 45px); 
+  font-family: var(--font-algerian);
+  font-weight: 400;
+  flex-shrink: 0;
+  min-width: max-content;
+  text-shadow: 3px 3px 4px var(--color-dark); 
+  white-space: nowrap; 
+  text-decoration: none;
+}
+
+
+
+.search {
+  /* Стили для поисковой строки */
+  grid-area: search;
+  display: flex;
+  justify-self: center;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 500px;
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: 5px 15px;
+  box-sizing: border-box;
+  gap: 10px;
+  flex: 0 1 auto;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+  transition: max-width 0.35s ease, flex-basis 0.35s ease, box-shadow 0.35s ease;
+}
+
+.search:focus-within,
+.search.search-filter-active {
+  max-width: 560px;
+  box-shadow: 0 8px 16px 0px var(--color-shadow);
+}
+
+
+
+.search input {
+  /* Стили для поля ввода в поисковой строке */
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: var(--radius-xl);
+  height: 30px;
+  background-color: var(--color-white-90);
+  color: var(--color-search-text);
+  font-family: var(--font-cambria);
+  font-size: 18px;
+  text-align: left;
+  outline: none;
+  padding: 1px 5px;
+  caret-color: var(--color-search-text);
+}
+
+.search-filter-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.search-filter-btn:hover,
+.search-filter-btn:focus-visible {
+  transform: scale(1.12);
+  opacity: 0.8;
+}
+
+.search-filter-btn img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) saturate(100%) invert(25%) sepia(38%) saturate(1195%) hue-rotate(93deg) brightness(89%) contrast(94%);
+}
+
+
+
+.search-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  /* Стили для кнопки поиска */
+  padding: 2px 2px;
+  border: none;
+  border-left: none;
+  border-radius: 0 20px 20px 0;
+  background: white;
+  cursor: pointer;
+}
+
+.search-btn img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) saturate(100%) invert(25%) sepia(38%) saturate(1195%) hue-rotate(93deg) brightness(89%) contrast(94%);
+  transform: translateY(2px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.search-close-icon {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-search-text);
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(4px) rotate(-90deg) scale(0.7);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.search.search-filter-active .search-btn img {
+  opacity: 0;
+  transform: translateY(1px) rotate(90deg) scale(0.7);
+}
+
+.search:focus-within .search-btn img {
+  opacity: 0;
+  transform: translateY(1px) rotate(90deg) scale(0.7);
+}
+
+.search:focus-within .search-close-icon {
+  opacity: 1;
+  transform: translateY(4px) rotate(0) scale(1);
+  pointer-events: auto;
+}
+
+.search.search-filter-active .search-close-icon {
+  opacity: 1;
+  transform: translateY(4px) rotate(0) scale(1);
+  pointer-events: auto;
+}
+
+
+
+.header-buttons {
+  /* Контейнер для кнопок в шапке */
+  grid-area: buttons;
+  display: flex;
+  justify-self: end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.language-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.language-switch-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: var(--border-main);
+  border-radius: var(--radius-pill);
+  background: var(--color-gray-light);
+  box-shadow: -5px 5px 8px 0px var(--color-shadow);
+  color: var(--color-primary);
+  font-family: var(--font-cambria);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.language-switch-toggle:hover,
+.language-switch-toggle[aria-expanded="true"] {
+  background: var(--color-hover-beige);
+}
+
+.language-switch-toggle img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.language-chevron {
+  width: 6px;
+  height: 6px;
+  margin: -3px 1px 0 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.language-switch-toggle[aria-expanded="true"] .language-chevron {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.language-menu {
+  position: absolute;
+  z-index: 1002;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  min-width: 150px;
+  gap: 3px;
+  padding: 8px;
+  border: var(--border-main);
+  border-radius: var(--radius-md);
+  background: var(--color-gray-light);
+  box-shadow: -5px 5px 8px 0px var(--color-shadow);
+}
+
+.language-menu[hidden] {
+  display: none;
+}
+
+.language-menu-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-cambria);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-menu-option:hover {
+  background: var(--color-hover-beige);
+}
+
+.language-menu-option[aria-pressed="true"] {
+  background: var(--color-gray-light);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.language-option-code {
+  min-width: 23px;
+  font-family: var(--font-inter);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.language-switch-toggle:focus-visible,
+.language-menu-option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+
+
+.header-buttons .btn {
+  /* Стили для кнопок в шапке */
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  background: var(--color-gray-light);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: var(--border-main);
+  box-shadow: -5px 5px 8px 0px var(--color-shadow);
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.header-buttons .btn img {
+  transition: filter 0.2s ease;
+}
+
+
+.header-buttons .btn.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-gray-light);
+}
+
+.header-buttons .btn.is-active img {
+  filter: brightness(0) invert(1) !important;
+}
+
+.site-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: transform 0.3s ease; /* плавное появление/исчезание */
+}
+
+.site-topbar.site-topbar--hidden {
+  transform: translateY(-100%); /* уезжает вверх за пределы экрана */
+}
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА---------------------*/
+
+@media (max-width: 768px) {
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .logo {
+    order: 1;
+    flex: 0 0 auto;
+    font-size: clamp(20px, 7vw, 25px);
+    overflow: visible;
+    position: relative;
+    text-overflow: clip;
+    min-width: max-content;
+    direction: ltr;
+    transition: all 0.3s;
+  }
+
+  .header-buttons {
+    order: 2;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .language-switch {
+    align-self: center;
+  }
+
+  .language-switch-toggle {
+    min-height: 28px;
+    gap: 4px;
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+
+  .language-switch-toggle img {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
+  }
+
+  .search {
+    order: 3;
+    flex: 0 0 92%;
+    min-width: 0;
+    max-width: 75%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 5px 8px;
+    height: 35px;
+    gap: 4px;
+    transition: max-width 0.35s ease, flex-basis 0.35s ease;
+  }
+
+  .search:focus-within,
+  .search.search-filter-active {
+    max-width: 85%;
+    flex-basis: 85%;
+  }
+
+  .search input {
+    height: 22px;
+    font-size: 15px;
+    padding: 0 4px;
+    transition: height 0.3s, font-size 0.3s, padding 0.3s;
+  }
+
+  .search-filter-btn img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .search-btn img {
+    width: 18px;
+    height: 18px;
+    transform: translateY(0);
+  }
+
+  .search.search-filter-active .search-btn img {
+    transform: translateY(0) rotate(90deg) scale(0.7);
+  }
+
+  .search:focus-within .search-btn img {
+    transform: translateY(0) rotate(90deg) scale(0.7);
+  }
+
+  .search-btn {
+    padding: 2px 2px;
+    width: 24px;
+    height: 24px;
+    transition: height 0.3s, font-size 0.3s, padding 0.3s;
+  }
+
+  .search-close-icon {
+    transform: translateY(-2px) rotate(-90deg) scale(0.7);
+  }
+
+  .search.search-filter-active .search-close-icon {
+    transform: translateY(-2px) rotate(0) scale(1);
+  }
+
+  .search:focus-within .search-close-icon {
+    transform: translateY(-2px) rotate(0) scale(1);
+  }
+
+  .header-buttons .btn {
+    font-size: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-btn);
+    gap: 0; 
+  }
+}
+
+    
+/* =========================================================
+   call-modal.css
+   Стилі для модального вікна "Зв'язатися з нами"
+   ========================================================= */
+
+#call-modal-overlay {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--color-cart-call-overlay);
+  backdrop-filter: var(--overlay-backdrop-filter);
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.45s;
+}
+
+#call-modal-overlay.open {
+  opacity: 1 !important;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.call-modal-close {
+  position: absolute;
+  top: -58px;
+  right: -20px;
+  font-size: 50px;
+  color: var(--color-white);
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 10001;
+  transition: color 0.2s, transform 0.2s;
+  line-height: 1;
+}
+
+.call-modal-close:hover {
+  color: var(--color-hover-beige);
+  transform: scale(1.1);
+}
+
+/* 1. Обгортка без анімації появи (анімуються внутрішні блоки) */
+.call-modal-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+}
+
+/* 2. Базові стилі верхнього блоку + початковий стан для анімації */
+.call-modal-top {
+  background: var(--color-bg-section);
+  border-radius: 40px;
+  padding: 10px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-cambria);
+  font-weight: normal;
+  font-size: 18px;
+  color: var(--color-accent);
+  box-shadow: var(--shadow-card);
+  border: var(--border-main);
+  width: 100%;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(-25px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.allconteiner{
+  background-color: #333;
+}
+/* Заменили svg на img */
+.call-modal-top img {
+  width: 24px; /* Подбери точный размер как в Фигме */
+  height: 24px;
+  object-fit: contain;
+}
+
+.call-modal-top img:last-child {
+  width: 18px;
+  height: 18px;
+}
+
+/* 3. Базові стилі нижнього блоку + початковий стан для анімації */
+.call-modal-bottom {
+  position: relative;
+  background: #FAF6F0;
+  border-radius: 20px;
+  padding: 25px;
+  width: 100%;
+  box-shadow: var(--shadow-card);
+  border: var(--border-main);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  /* Приховуємо до відкриття */
+  opacity: 0;
+  transform: translateY(-18px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 4. Каскадна поява при відкритті модалки */
+#call-modal-overlay.open .call-modal-top {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition-delay: 0.08s; /* З'являється першим */
+}
+
+#call-modal-overlay.open .call-modal-bottom {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition-delay: 0.18s; /* Виїжджає слідом із затримкою */
+}
+
+/* Скидання затримки при закритті, щоб обидва блоки зникали миттєво */
+#call-modal-overlay:not(.open) .call-modal-top,
+#call-modal-overlay:not(.open) .call-modal-bottom {
+  transition-delay: 0s;
+}
+
+.contact-divider {
+  border-bottom: 1px dashed var(--color-primary);
+  width: 100%;
+  opacity: 0.5;
+  margin: 5px 0;
+}
+
+/* Удаляем старый .contact-divider, теперь линия будет внутри заголовка */
+.contact-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Увеличил отступ, чтобы было воздушнее */
+}
+
+/* Пунктирная линия под заголовком */
+.contact-subtitle {
+  color: #c98a8a;
+  text-decoration: underline;
+  font-size: 20px;
+  text-align: center;
+  padding-bottom: 8px;
+  margin-bottom: 5px;
+  border-bottom: 1px dashed var(--color-primary);
+  font-family: var(--font-cambria);
+  width: 100%;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Отступ между иконками и кнопкой телефона */
+}
+
+.contact-name {
+  font-family: var(--font-corsiva), 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--color-accent);
+  margin-right: auto; /* Забирает всё свободное место и толкает соседние элементы вправо */
+  text-shadow: 0px 2px 2px rgba(0, 0, 0, 0.25);
+}
+
+.contact-icons { 
+  color: var(--color-primary); 
+  display: flex; 
+  gap: 6px;
+}
+
+.contact-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.contact-icons a:hover {
+  transform: scale(1.1);
+  color: var(--color-accent);
+}
+
+/* Было .contact-icons svg, стало .contact-icons img */
+.contact-icons img {
+  width: 25px;
+  height: 25px;
+}
+
+/* Единый блок: номер телефона + зеленая кнопка */
+.phone-action-wrapper {
+  gap: 5px;
+  padding: 2px 2px;
+  display: flex;
+  align-items: stretch;
+  background-color: var(--color-bg-section);
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.contact-phone {
+  padding: 8px 0 10px 10px;
+  font-weight: 600;
+  color: var(--color-accent);
+  font-size: 20px;
+  font-family: var(--font-cambria);
+  transform: translateY(2px);
+}
+
+.contact-action-btn {
+  background-color: var(--color-btn-green); /* Светло-зеленый цвет как на скрине */
+  margin: 2px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  border: 1px solid rgba(137, 116, 73, 0.35); /* var(--color-primary) з прозорістю */
+  border-radius: var(--radius-sm);     
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.contact-action-btn:hover {
+  background-color: #7cb342;
+}
+
+/* Было .contact-action-btn svg, стало .contact-action-btn img */
+.contact-action-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* ----------------------КОМПАКТНАЯ АДАПТАЦИЯ МОДАЛЬНОГО ОКНА---------------------*/
+
+@media (max-width: 600px) {
+  #call-modal-overlay {
+    overflow: hidden;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .call-modal-close {
+    top: -42px;
+    right: 0;
+    font-size: 38px;
+  }
+
+  .call-modal-wrapper {
+    width: 132%;
+    flex-shrink: 0;
+    max-width: none;
+    padding: 0;
+    gap: 10px;
+    box-sizing: border-box;
+    transform: scale(0.76);
+    transform-origin: center center;
+  }
+
+  .call-modal-bottom {
+    padding: 16px;
+  }
+
+  .contact-row {
+    gap: 10px;
+  }
+
+  .contact-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 30px;
+    margin-right: 0;
+  }
+
+  .contact-icons,
+  .phone-action-wrapper {
+    flex-shrink: 0;
+  }
+
+  .contact-icons {
+    gap: 3px;
+  }
+
+  .contact-icons img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .contact-phone {
+    font-size: 22px;
+    padding: 7px 0 8px 6px;
+  }
+
+  .contact-action-btn img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .contact-subtitle {
+    font-size: 22px;
+  }
+
+  .call-modal-top {
+    font-size: clamp(18px, 5.1vw, 21px);
+    line-height: 1.2;
+  }
+
+  .call-modal-top img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .call-modal-top img:last-child {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+@media (max-width: 480px) {
+  .call-modal-top,
+  .call-modal-bottom {
+    width: 100%;
+  }
+
+  .call-modal-top {
+    font-size: clamp(19px, 5vw, 21px);
+  }
+}
+
+@media (max-width: 380px) {
+  #call-modal-overlay {
+    padding: 8px;
+  }
+
+  .call-modal-wrapper {
+    width: 151%;
+    transform: scale(0.66);
+  }
+
+  .call-modal-top {
+    font-size: 19.7px;
+  }
+
+  .call-modal-top img {
+    width: 27px;
+    height: 27px;
+  }
+
+  .call-modal-top img:last-child {
+    width: 21px;
+    height: 21px;
+  }
+}
+

@@ -1,0 +1,423 @@
+/* Повторяющиеся блоки-тизеры "картинка + заголовок + описание + кнопка":
+   .team-section, .about-us-section — встречаются на нескольких страницах. */
+
+
+
+/* -----------------------------РАЗДЕЛ "Іто - гібриди"----------------------------*/
+
+.team-section {
+  /* Контейнер для раздела "Іто - гібриди" */
+  margin: 20px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px;
+  background-color: var(--color-bg-card);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.team-text {
+  /* Контейнер для текста в разделе "Іто - гібриди" */
+  flex: 1;
+}
+
+
+
+.team-title {
+  /* Заголовок "Іто - гібриди" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 70px;
+  margin: 10px 0px 20px 0;
+  padding: 0px 30px;
+}
+
+
+
+.team-subtitle {
+  /* Подзаголовок в разделе "Іто - гібриди" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0 0 20px 0;
+  padding: 0px 30px;
+  font-weight: normal;
+}
+
+
+
+.team-button {
+  /* Стили для кнопки "Перейти →" в разделе "Іто - гібриди" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0px 30px;
+  text-decoration: underline;
+}
+
+
+
+.team-image {
+  /* Изображение в разделе "Іто - гібриди" */
+  flex: 1;
+  height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  z-index: 2;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+
+@media (max-width: 768px) {
+  .team-section {
+    margin: 10px auto;
+    flex-direction: column;
+    width: 95%;
+    padding: 5px 5px;
+    gap: 0px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card-soft);
+    align-items: stretch;
+    border: var(--border-main);
+    box-shadow: var(--shadow-card);
+  }
+
+  .team-title {
+    margin: 0 0 0 0;
+    padding: 0 5px;
+    font-size: clamp(24px, 7vw, 32px);
+    text-align: center;
+  }
+
+  .team-image {
+    width: 100%;
+    max-width: 300px;
+    max-height: clamp(180px, 45vw, 240px);
+    margin: 0 auto 0 auto;
+    border-radius: var(--radius-md);
+    object-fit: contain; 
+    box-shadow: none;
+    display: block;
+  }
+
+  .team-subtitle {
+    padding: 0 10px;
+    font-size: clamp(16px, 4vw, 20px);
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+
+  .team-button {
+    font-size: clamp(20px, 6vw, 28px);
+    display: block;
+    margin: 5px auto 0 auto;
+    text-align: center;
+    padding: 0;
+  }
+}
+
+.search-results-header .team-title {
+  font-family: var(--font-cambria);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: normal;
+  margin: 8px 0 6px;
+  text-align: center;
+}
+
+.search-results-header .team-subtitle {
+  font-family: var(--font-corsiva);
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.2;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+
+
+/* -----------------------------СТРАНИЦА "Про нас"----------------------------*/
+
+.about-us-section {
+  /* Контейнер для раздела "Про нас" */
+  margin: 20px auto;
+  width: 95%;
+  max-width: var(--container-max);
+  padding: 10px;
+  background-color: var(--color-bg-card);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);  
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.about-us-text {
+  /* Контейнер для текста в разделе "Про нас" */
+  flex: 1;
+  text-align: center;
+}
+
+
+
+.about-us-title {
+  /* Заголовок "Про нас" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 60px;
+  margin: 10px 0px 20px 0;
+  padding: 0px 30px;
+}
+
+
+
+.about-us-subtitle {
+  /* Подзаголовок в разделе "Про нас" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0 0 20px 0;
+  padding: 0px 30px;
+  font-weight: normal;
+}
+
+
+
+.about-us-description {
+  /* Описание в разделе "Про нас" */
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  padding: 0px 30px;
+}
+
+
+
+.about-us-button-wrapper {
+  /* Контейнер для кнопки "Про нас" */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px; 
+}
+
+
+
+.about-us-button {
+  /* Стили для кнопки "Про нас" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 40px;
+  background: none;
+  border: none;
+  padding: 0px 5px;
+  text-decoration: none;
+}
+
+
+
+.about-us-button svg {
+  /* Стили для иконки в кнопке "Про нас" */
+  margin-left: 7px; 
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .about-us-section {
+    margin: 10px auto;
+    flex-direction: column;
+    width: 95%;
+    padding: 5px 5px;
+    gap: 0px;
+    border-radius: var(--radius-lg);
+    align-items: stretch;
+    border: var(--border-main);
+    box-shadow: var(--shadow-card);
+  }
+
+  .about-us-title {
+    margin: 0 0 0 0;
+    padding: 0 5px;
+    font-size: clamp(24px, 7vw, 32px);
+    text-align: center;
+    margin-bottom: 8px; 
+  }
+
+  .about-us-subtitle {
+    padding: 0 10px;
+    font-size: clamp(18px, 5vw, 22px);
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 6px; 
+  }
+
+  .about-us-description {
+    padding: 0 10px;
+    font-size: clamp(14px, 3vw, 16px);
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 4px; 
+  }
+
+  .about-us-button-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0; 
+  }
+
+  .about-us-button {
+    font-size: clamp(20px, 6vw, 28px);
+    display: inline-flex;
+    align-items: center;
+    text-align: center;
+    padding: 0 0 0 0;
+    margin: 15px 0 0 0; 
+  }
+
+  .about-us-button-icon {
+    width: 16px;
+    height: 16px;
+    padding-top: 10px;
+  }
+}
+
+
+
+.team-section {
+  margin: 20px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 20px;
+  background-color: var(--color-bg-card);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+}
+
+
+
+.team-text {
+  flex: 1;
+}
+
+
+
+.team-title {
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 70px;
+  margin: 10px 0px 20px 0;
+  padding: 0px 30px;
+}
+
+
+
+.team-subtitle {
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0 0 20px 0;
+  padding: 0px 30px;
+  font-weight: normal;
+}
+
+
+
+.team-button {
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0px 30px;
+  text-decoration: underline;
+}
+
+
+
+.team-image {
+  flex: 1;
+  height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  z-index: 2;
+  transform: translate(-50px, 20px); /* Смещение влево на 50px и вниз на 20px */
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .team-section {
+    margin: 10px auto;
+    flex-direction: column;
+    width: 95%;
+    padding: 5px 5px;
+    gap: 0px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card-soft);
+    align-items: stretch;
+    border: var(--border-main);
+    box-shadow: var(--shadow-card);
+  }
+
+  .team-title {
+    margin: 0 0 0 0;
+    padding: 0 5px;
+    font-size: clamp(24px, 7vw, 32px);
+    text-align: center;
+  }
+
+  .team-image {
+    width: 100%;
+    max-width: 350px;
+    max-height: clamp(180px, 45vw, 240px);
+    margin: 0 auto 0 auto;
+    border-radius: var(--radius-md);
+    object-fit: contain; 
+    box-shadow: none;
+    display: block;
+    transform: none; /* Убираем смещение на мобильных */
+  }
+
+  .team-subtitle {
+    padding: 0 10px;
+    font-size: clamp(16px, 4vw, 20px);
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+
+  .team-button {
+    font-size: clamp(20px, 6vw, 28px);
+    display: block;
+    margin: 5px auto 0 auto;
+    text-align: center;
+    padding: 0;
+  }
+}

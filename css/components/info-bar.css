@@ -1,0 +1,274 @@
+/* Информационные плашки-полоски с иконкой+текстом+стрелкой:
+   .category-section, .new-category-section, .catalog-section, .video-section — 
+   визуально одинаковый паттерн, используемый под разными именами на разных страницах. 
+   Хороший кандидат на объединение в один класс при следующей чистке. */
+
+
+
+/* -----------------------------РАЗДЕЛ КАТЕГОРИЙ----------------------------*/
+
+.category-section {
+  /* Контейнер для раздела категорий */
+  margin: 10px auto;
+  width: 95%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.category-icon,
+.category-arrow {
+  /* Стили для иконок и стрелок в разделе категорий */
+  width: 25px;
+  height: 25px;
+}
+
+
+
+.category-text {
+  /* Стили для текста в разделе категорий */
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+}
+
+
+
+.category-arrow {
+  /* Стили для стрелок в разделе категорий */
+  font-size: 20px;
+  color: var(--color-primary);
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА---------------------*/
+
+@media (max-width: 768px) {
+  .category-section {
+    padding: 6px 8px;
+    gap: 2px;
+    border-radius: var(--radius-lg);
+  }
+  .category-icon,
+  .category-arrow {
+    width: 20px;
+    height: 20px;
+  }
+  .category-text {
+    font-size: 15px;
+  }
+  .category-arrow {
+    font-size: 15px;
+  }
+}
+
+
+
+/* -----------------------------РАЗДЕЛ "Ми в соц мережах"----------------------------*/
+
+.new-category-section {
+  /* Контейнер для раздела категорий */
+  margin: 10px auto;
+  width: 95%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.new-user-icon,
+.new-arrow-icon {
+  /* Стили для иконок и стрелок в разделе категорий */
+  width: 25px;
+  height: 25px;
+}
+
+
+
+.new-category-text {
+  /* Стили для текста в разделе категорий */
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+  transform: translateY(2px);
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА---------------------*/
+
+@media (max-width: 768px) {
+  .new-category-section {
+    padding: 6px 8px;
+    gap: 2px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  .new-user-icon,
+  .new-arrow-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .new-category-text {
+    font-size: 15px;
+    transform: translateY(1px);
+  }
+}
+
+
+
+.video-section {
+  margin: 10px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);  
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.video-section svg,
+.video-section img {
+  width: 25px;
+  height: 25px;
+  display: block;
+  flex: 0 0 25px;
+}
+
+
+
+.video-text {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+  line-height: 25px;
+  transform: translateY(2px);
+}
+
+
+
+.video-arrow {
+  width: 25px;
+  height: 25px;
+  fill: var(--color-primary);
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .video-section {
+  margin: 10px auto;
+  padding: 6px 8px;
+  gap: 2px;
+  border-radius: var(--radius-lg);
+  width: 95%;
+  }
+  .video-section svg,
+  .video-section img,
+  .video-arrow {
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+  }
+  .video-text {
+  font-size: 15px;
+  line-height: 20px;
+  transform: translateY(1px);
+  }
+  .video-arrow {
+  font-size: 15px;
+  }
+}
+
+
+
+.catalog-section {
+  margin: 10px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.catalog-icon,
+.catalog-arrow {
+  width: 25px;
+  height: 25px;
+}
+
+
+
+.catalog-text {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+}
+
+
+
+.catalog-arrow {
+  font-size: 20px;
+  color: var(--color-primary);
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .catalog-section {
+    padding: 6px 8px;
+    gap: 2px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  .catalog-icon,
+  .catalog-arrow {
+    width: 20px;
+    height: 20px;
+  }
+  .catalog-text {
+    font-size: 15px;
+  }
+  .catalog-arrow {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,964 @@
+/* Стили, уникальные для payment-and-delivery.html */
+
+
+
+.list-arrow {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+
+
+#payment-delivery-about-us-section {
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 30px 30px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+
+#payment-delivery-about-us-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+
+
+#payment-delivery-about-us-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+
+
+#payment-delivery-about-us-title-wrapper svg,
+#payment-delivery-about-us-title-wrapper img {
+  width: 50px;
+  height: 50px;
+}
+
+
+
+#payment-delivery-about-us-title {
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 40px;
+  margin: 0 5px -5px 0;
+  padding: 0;
+}
+
+
+
+#payment-delivery-about-us-description-1 {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0 0px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+
+
+#payment-delivery-about-us-description-2 {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0 0px;
+  margin-bottom: 0;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #payment-delivery-about-us-section {
+    padding: 10px 10px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #payment-delivery-about-us-title-wrapper {
+    gap: 0;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+  #payment-delivery-about-us-title-wrapper svg,
+  #payment-delivery-about-us-title-wrapper img {
+    width: 32px;
+    height: 32px;
+  }
+  #payment-delivery-about-us-title {
+    font-size: clamp(22px, 6vw, 28px);
+    margin: 0 2px -2px 0;
+    text-align: center;
+  }
+  #payment-delivery-about-us-description-1,
+  #payment-delivery-about-us-description-2 {
+    font-size: clamp(14px, 3vw, 16px);
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-align: center;
+    padding: 0 8px;
+    line-height: 1.4;
+  }
+}
+
+
+
+#delivery-methods-section {
+  margin: 15px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+#delivery-methods-link-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+
+
+#delivery-methods-link-wrapper svg,
+#delivery-methods-link-wrapper img {
+  width: 25px;
+  height: 25px;
+}
+
+
+
+#delivery-methods-title {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #delivery-methods-section {
+  margin: 10px auto;
+  padding: 6px 8px;
+  border-radius: var(--radius-lg);
+  width: 95%;
+  }
+  #delivery-methods-link-wrapper {
+  gap: 2px;
+  }
+  #delivery-methods-link-wrapper svg,
+  #delivery-methods-link-wrapper img {
+  width: 20px;
+  height: 20px;
+  }
+  #delivery-methods-title {
+  font-size: 15px;
+  }
+}
+
+
+
+#shipping-options-section {
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 30px 30px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+
+#shipping-options-title {
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0 5px -5px 0;
+  padding: 0;
+}
+
+
+
+#shipping-options-description-1 {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0 0px;
+  margin-top: 30px;
+
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #shipping-options-section {
+    padding: 10px 10px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+
+  #shipping-options-title {
+    font-size: clamp(18px, 5vw, 22px);
+    margin: 0 5px;
+    text-align: center;
+    padding: 0;
+  }
+  #shipping-options-description-1 {
+    font-size: clamp(14px, 3vw, 16px);
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-align: center;
+    padding: 0 8px;
+    line-height: 1.4;
+  }
+}
+
+
+
+#payment-methods-section {
+  margin: 15px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+#payment-methods-link-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+
+
+#payment-methods-link-wrapper svg,
+#payment-methods-link-wrapper img {
+  width: 25px;
+  height: 25px;
+}
+
+
+
+#payment-methods-title {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #payment-methods-section {
+    margin: 10px auto;
+    padding: 6px 8px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #payment-methods-link-wrapper {
+    gap: 2px;
+  }
+  #payment-methods-link-wrapper svg,
+  #payment-methods-link-wrapper img {
+    width: 20px;
+    height: 20px;
+  }
+  #payment-methods-title {
+    font-size: 15px;
+  }
+}
+
+
+
+#reservation-payment-section {
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 30px 30px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+
+#reservation-payment-title {
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0 5px -5px 0;
+  padding: 0;
+}
+
+
+
+#reservation-payment-description-1 {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0 0px;
+  margin-top: 30px;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #reservation-payment-section {
+    padding: 10px 10px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #reservation-payment-title {
+    font-size: clamp(18px, 5vw, 22px);
+    margin: 0 5px;
+    text-align: center;
+    padding: 0;
+  }
+  #reservation-payment-description-1 {
+    font-size: clamp(14px, 3vw, 16px);
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-align: center;
+    padding: 0 8px;
+    line-height: 1.4;
+  }
+}
+
+
+
+#order-terms-section {
+  margin: 15px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+#order-terms-link-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+
+
+#order-terms-link-wrapper svg,
+#order-terms-link-wrapper img {
+  width: 25px;
+  height: 25px;
+}
+
+
+
+#order-terms-title {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #order-terms-section {
+    margin: 10px auto;
+    padding: 6px 8px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #order-terms-link-wrapper {
+    gap: 2px;
+  }
+  #order-terms-link-wrapper svg,
+  #order-terms-link-wrapper img {
+    width: 20px;
+    height: 20px;
+  }
+  #order-terms-title {
+    font-size: 15px;
+  }
+}
+
+
+
+#plant-sizes-section {
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 30px 30px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+
+#plant-sizes-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+
+
+#plant-sizes-description-1,
+#plant-sizes-description-2 {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+#plant-sizes-description-1 {
+  margin-bottom: 5px;
+}
+
+
+
+#plant-sizes-description-2 {
+  margin-top: 5px;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #plant-sizes-section {
+    padding: 10px 5px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #plant-sizes-content {
+    width: 100%;
+  }
+  #plant-sizes-description-1,
+  #plant-sizes-description-2 {
+    font-size: clamp(14px, 3vw, 16px);
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-align: center;
+    padding: 0 8px;
+    line-height: 1.4;
+  }
+}
+
+
+
+#plant-sizes-terms-section {
+  margin: 15px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+#plant-sizes-terms-link-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+
+
+#plant-sizes-terms-link-wrapper svg,
+#plant-sizes-terms-link-wrapper img {
+  width: 25px;
+  height: 25px;
+}
+
+
+
+#plant-sizes-terms-title {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #plant-sizes-terms-section {
+    margin: 10px auto;
+    padding: 6px 8px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #plant-sizes-terms-link-wrapper {
+    gap: 2px;
+  }
+  #plant-sizes-terms-link-wrapper svg,
+  #plant-sizes-terms-link-wrapper img {
+    width: 20px;
+    height: 20px;
+  }
+  #plant-sizes-terms-title {
+    font-size: 15px;
+  }
+}
+
+
+
+#pd-quality-cuttings-section {
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 30px 30px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+
+#pd-quality-cuttings-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+
+
+#pd-quality-cuttings-title {
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+#pd-quality-cuttings-description-1,
+#pd-quality-cuttings-description-2 {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+#pd-quality-cuttings-description-1 {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+
+
+#pd-quality-cuttings-description-2 {
+  margin-bottom: 0;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #pd-quality-cuttings-section {
+    padding: 10px 5px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #pd-quality-cuttings-content {
+    width: 100%;
+  }
+  #pd-quality-cuttings-title {
+    font-size: clamp(18px, 5vw, 22px);
+    margin: 0 10px;
+    text-align: center;
+    padding: 0;
+  }
+  #pd-quality-cuttings-description-1,
+  #pd-quality-cuttings-description-2 {
+    font-size: clamp(14px, 3vw, 16px);
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-align: center;
+    padding: 0 8px;
+    line-height: 1.4;
+  }
+}
+
+
+
+#pd-plant-sizes-terms-section {
+  margin: 15px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+#pd-plant-sizes-terms-link-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+
+
+#pd-plant-sizes-terms-link-wrapper svg,
+#pd-plant-sizes-terms-link-wrapper img {
+  width: 25px;
+  height: 25px;
+}
+
+
+
+#pd-plant-sizes-terms-title {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #pd-plant-sizes-terms-section {
+    margin: 10px auto;
+    padding: 6px 8px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #pd-plant-sizes-terms-link-wrapper {
+    gap: 2px;
+  }
+  #pd-plant-sizes-terms-link-wrapper svg,
+  #pd-plant-sizes-terms-link-wrapper img {
+    width: 20px;
+    height: 20px;
+  }
+  #pd-plant-sizes-terms-title {
+    font-size: 15px;
+  }
+}
+
+
+
+#pd-cancellation-notice-section {
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 30px 30px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+
+#pd-cancellation-notice-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+
+
+#pd-cancellation-notice-title {
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+#pd-cancellation-notice-description-1,
+#pd-cancellation-notice-description-2 {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+#pd-cancellation-notice-description-1 {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+
+
+#pd-cancellation-notice-description-2 {
+  margin-bottom: 0;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #pd-cancellation-notice-section {
+    padding: 10px 5px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #pd-cancellation-notice-content {
+    width: 100%;
+  }
+  #pd-cancellation-notice-title {
+    font-size: clamp(18px, 5vw, 22px);
+    margin: 0 10px;
+    text-align: center;
+    padding: 0;
+  }
+  #pd-cancellation-notice-description-1,
+  #pd-cancellation-notice-description-2 {
+    font-size: clamp(14px, 3vw, 16px);
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-align: center;
+    padding: 0 8px;
+    line-height: 1.4;
+  }
+}
+
+
+
+#pd-tracking-section {
+  margin: 15px auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+
+
+#pd-tracking-link-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+
+
+#pd-tracking-link-wrapper svg,
+#pd-tracking-link-wrapper img {
+  width: 25px;
+  height: 25px;
+}
+
+
+
+#pd-tracking-title {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 20px;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #pd-tracking-section {
+    margin: 10px auto;
+    padding: 6px 8px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #pd-tracking-link-wrapper {
+    gap: 2px;
+  }
+  #pd-tracking-link-wrapper svg,
+  #pd-tracking-link-wrapper img {
+    width: 20px;
+    height: 20px;
+  }
+  #pd-tracking-title {
+    font-size: 15px;
+  }
+}
+
+
+
+#pd-tracking-notification-section {
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 30px 30px;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+
+#pd-tracking-notification-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+
+
+#pd-tracking-notification-description-1,
+#pd-tracking-notification-description-2 {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+#pd-tracking-notification-description-1 {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+
+
+#pd-tracking-notification-description-2 {
+  margin-bottom: 0;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  #pd-tracking-notification-section {
+    padding: 10px 5px;
+    border-radius: var(--radius-lg);
+    width: 95%;
+  }
+  #pd-tracking-notification-content {
+    width: 100%;
+  }
+  #pd-tracking-notification-description-1,
+  #pd-tracking-notification-description-2 {
+    font-size: clamp(14px, 3vw, 16px);
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-align: center;
+    padding: 0 8px;
+    line-height: 1.4;
+  }
+}

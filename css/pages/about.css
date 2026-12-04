@@ -1,0 +1,347 @@
+/* Стили, уникальные для about.html ("Про нас") */
+
+
+
+/* -----------------------------РАЗДЕЛ "Grandpeony — це про"----------------------------*/
+
+.info-section {
+  /* Контейнер для раздела "Grandpeony — це про" */
+  margin: 15px auto;
+  width: 95%;
+  max-width: var(--container-max);
+  padding: 20px;
+  background-color: var(--color-bg-section);
+  display: flex;
+  flex-direction: row-reverse; 
+  align-items: center;
+  gap: 0px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);  
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.info-image {
+  /* Стили для изображения в разделе "Grandpeony — це про" */
+  width: 420px;
+  object-fit: cover;
+  border-radius: 0px;
+  z-index: 2;
+  margin-left: 20px; 
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+
+
+.info-text {
+  /* Контейнер для текста в разделе "Grandpeony — це про" */
+  flex: 1;
+  padding: 0 40px 0 40px; 
+}
+
+
+
+.info-title {
+  /* Заголовок в разделе "Grandpeony — це про" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 50px;
+  margin: 10px 0px 20px 0;
+}
+
+
+
+.info-description {
+  /* Подзаголовок в разделе "Grandpeony — це про" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 25px;
+  margin: 0 0 20px 0;
+  list-style: none;
+  padding-left: 0;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .info-section {
+    margin: 10px auto;
+    flex-direction: column;
+    width: 95%;
+    padding: 8px 5px;
+    gap: 0px;
+    border-radius: var(--radius-lg);
+    align-items: stretch;
+    border: var(--border-main);
+    box-shadow: var(--shadow-card);
+  }
+
+  .info-image {
+    width: 100%;
+    max-width: 500px;
+    max-height: clamp(220px, 60vw, 320px);
+    margin: 0 auto;
+    object-fit: contain;
+    box-shadow: none;
+    display: block;
+    align-self: center;
+  }
+
+  .info-text {
+    padding: 0 10px;
+  }
+
+  .info-title {
+    font-size: clamp(24px, 7vw, 32px);
+    text-align: center;
+    margin: 8px 0 8px 0;
+  }
+
+  .info-description {
+    font-size: clamp(16px, 4vw, 20px);
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.5;
+    padding-left: 0;
+  }
+}
+
+
+
+/* -----------------------------РАЗДЕЛ "Півонія — це"----------------------------*/
+
+.peony-section {
+  /* Контейнер для раздела "Півонія — це" */
+  margin: 15px auto;
+  width: 95%;
+  max-width: var(--container-max);
+  padding: 10px;
+  background-color: var(--color-bg-card);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);  
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.peony-text {
+  /* Контейнер для текста в разделе "Півонія — це" */
+  text-align: center;
+}
+
+
+
+.peony-title {
+  /* Заголовок в разделе "Півонія — це" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 50px;
+  margin: 10px 0 20px 0;
+  padding: 0 30px;
+}
+
+
+
+.peony-subtitle {
+  /* Подзаголовок в разделе "Півонія — це" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 30px;
+  margin: 0 0 20px 0;
+  padding: 0 30px;
+  font-weight: normal;
+}
+
+
+
+.peony-description {
+  /* Описание в разделе "Півонія — це" */
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  padding: 0 30px;
+}
+
+
+
+.peony-list {
+  /* Список в разделе "Півонія — це" */
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  padding: 0 30px;
+  list-style: none;
+}
+
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .peony-section {
+    margin: 10px auto;
+    flex-direction: column;
+    width: 95%;
+    padding: 5px 5px;
+    gap: 0px;
+    border-radius: var(--radius-lg);
+    align-items: stretch;
+    border: var(--border-main);
+    box-shadow: var(--shadow-card);
+  }
+
+  .peony-title {
+    margin: 0 0 0 0;
+    padding: 0 5px;
+    font-size: clamp(24px, 7vw, 32px);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .peony-subtitle {
+    padding: 0 10px;
+    font-size: clamp(18px, 5vw, 22px);
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .peony-description {
+    padding: 0 10px;
+    font-size: clamp(14px, 3vw, 16px);
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .peony-list {
+    padding: 0 10px;
+    font-size: clamp(14px, 3vw, 16px);
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    list-style: none;
+  }
+}
+
+
+
+/* -----------------------------РАЗДЕЛ "Ми не просто продаємо квіти"----------------------------*/
+
+.flower-section {
+  /* Контейнер для раздела "Ми не просто продаємо квіти" */
+  margin: 15px auto;  
+  width: 95%;
+  max-width: var(--container-max);
+  padding: 20px;
+  background-color: var(--color-bg-section);
+  display: flex;
+  flex-direction: row-reverse; 
+  align-items: center;
+  gap: 0px;
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  border: var(--border-main);  
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.flower-image {
+  /* Стили для изображения в разделе "Півонія — це" */
+  width: 420px;
+  object-fit: cover;
+  border-radius: 0px;
+  z-index: 2;
+  margin-left: 20px;
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+
+
+.flower-text {
+  /* Контейнер для текста в разделе "Ми не просто продаємо квіти" */
+  flex: 1;
+  padding: 0 40px 0 40px;
+}
+
+
+
+.flower-title {
+  /* Заголовок в разделе "Ми не просто продаємо квіти" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 50px;
+  margin: 10px 0px 20px 0;
+}
+
+
+
+.flower-description {
+  /* Подзаголовок в разделе "Ми не просто продаємо квіти" */
+  font-family: var(--font-corsiva);
+  color: var(--color-primary);
+  font-size: 25px;
+  margin: 0 0 20px 0;
+  list-style: none;
+  padding-left: 0;
+}
+
+
+
+/* ----------------------АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА--------------------- */
+@media (max-width: 768px) {
+  .flower-section {
+    margin: 10px auto;
+    flex-direction: column;
+    width: 95%;
+    padding: 8px 5px;
+    gap: 0px;
+    border-radius: var(--radius-lg);
+    align-items: stretch;
+    border: var(--border-main);
+    box-shadow: var(--shadow-card);
+  }
+
+  .flower-image {
+    width: 100%;
+    max-width: 500px;
+    max-height: clamp(220px, 60vw, 320px);
+    margin: 0 auto;
+    object-fit: contain;
+    box-shadow: none;
+    display: block;
+    align-self: center;
+  }
+
+  .flower-text {
+    padding: 0 10px;
+  }
+
+  .flower-title {
+    font-size: clamp(24px, 7vw, 32px);
+    text-align: center;
+    margin: 8px 0 8px 0;
+  }
+
+  .flower-description {
+    font-size: clamp(16px, 4vw, 20px);
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.5;
+    padding-left: 0;
+  }
+}

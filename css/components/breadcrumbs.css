@@ -1,0 +1,108 @@
+/* Хлебные крошки на страницах товаров и каталога */
+
+
+
+.breadcrumbs {
+  margin: 10px auto;
+  width: 95%;
+  max-width: var(--container-max);
+  padding: 10px 20px;
+  background-color: var(--color-bg-section);
+  display: flex;
+  align-items: center;
+  gap: 0; /* уменьшено расстояние между элементами */
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  min-width: 290px;
+  height: 45px;
+  border: var(--border-main);
+  box-shadow: var(--shadow-card);
+}
+
+
+
+.breadcrumb-home-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* уменьшено расстояние между иконкой и текстом */
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-cambria);
+  color: var(--color-primary);
+  font-size: 20px;
+  padding: 0 5px; /* уменьшено внутреннее расстояние */
+  box-sizing: border-box;
+  transition: color 0.3s;
+}
+
+
+
+.breadcrumb-home-btn .breadcrumb-icon {
+  fill: var(--color-primary);
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+
+
+.breadcrumb-arrow {
+  font-size: 24px; /* уменьшен размер стрелки */
+  color: var(--color-primary);
+  margin: 0 5px; /* уменьшено расстояние вокруг стрелки */
+  user-select: none;
+}
+
+
+
+.breadcrumb-current {
+  font-family: var(--font-cambria);
+  color: var(--color-accent);
+  padding: 5px; /* уменьшено внутреннее расстояние */
+  font-size: 20px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+
+@media (max-width: 768px) {
+  .breadcrumbs {
+    margin: 10px auto;
+    padding: 6px 8px;
+    gap: 0;
+    border-radius: var(--radius-lg);
+    min-width: 0;
+    height: 36px;
+  }
+  .breadcrumb-home-btn {
+    font-size: 16px;
+    padding: 0 4px;
+    min-height: 22px;
+    gap: 4px;
+  }
+  .breadcrumb-home-btn .breadcrumb-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .breadcrumb-arrow {
+    margin: 0; /* уменьшено расстояние вокруг стрелки */
+    font-size: 24px; /* не уменьшено, как на десктопе */
+
+  }
+  .breadcrumb-current {
+    font-size: 16px;
+    min-height: 22px;
+  }
+}
